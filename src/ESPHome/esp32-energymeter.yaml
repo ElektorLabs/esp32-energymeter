@@ -2,6 +2,12 @@ esphome:
   name: esp32-energymeter
   friendly_name: esp32_energymeter
 
+  # Triggers an LED status update at startup.
+  on_boot:
+    priority: -100
+    then:
+      - script.execute: update_led_state
+
 esp32:
   board: esp32-s3-devkitc-1
   framework:
@@ -28,6 +34,14 @@ wifi:
     ssid: "xxx"
     password: "xxx"
 
+  # --- LED hooks: the update is triggered whenever the Wi-Fi connection changes.
+  on_connect:
+    then:
+      - script.execute: update_led_state
+  on_disconnect:
+    then:
+      - script.execute: update_led_state
+
 captive_portal:
 
 i2c:
@@ -40,6 +54,24 @@ spi:
   clk_pin: GPIO12
   miso_pin: GPIO13
   mosi_pin: GPIO11
+
+# ---------- LED OUTPUT & internal LED binary sensor ----------
+output:
+  - platform: gpio
+    id: green_led_out
+    pin:
+      number: GPIO47        # Green LED
+      inverted: false       # The LED is activehigh (wired to GND).
+
+# --- API STATUS SENSOR (connection to Home Assistant via ESPHome integration) ---
+binary_sensor:
+  - platform: status
+    id: api_status
+    name: "API connectée"
+    internal: true
+    on_state:
+      then:
+        - script.execute: update_led_state
 
 sensor:
   - platform: atm90e32
@@ -152,7 +184,62 @@ sensor:
 time:
   - platform: sntp
     id: sntp_time
-  
+
+
+# ---------- LED ANIMATION SCRIPTS ----------
+script:
+  # Updates the LED "mode" based on Wi-Fi/API states.
+  - id: update_led_state
+    mode: restart
+    then:
+      # Cuts off any ongoing animation
+      - output.turn_off: green_led_out
+      # 1) No Wi-Fi -> rapid flashing
+      - if:
+          condition:
+            not:
+              wifi.connected
+          then:
+            - script.execute: led_fast_blink
+          else:
+            # 2) Wi-Fi OK but API not connected -> slow flashing
+            - if:
+                condition:
+                  lambda: 'return !id(api_status).state;'
+                then:
+                  - script.execute: led_slow_blink
+                else:
+                  # 3) Connected HA API -> Steady LED
+                  - output.turn_on: green_led_out
+
+  # Rapid flashing (while Wi-Fi is not connected)
+  - id: led_fast_blink
+    mode: restart
+    then:
+      - while:
+          condition:
+            not:
+              wifi.connected
+          then:
+            - output.turn_on: green_led_out
+            - delay: 200ms
+            - output.turn_off: green_led_out
+            - delay: 200ms
+
+  # Slow flashing (Wi-Fi OK but API not connected)
+  - id: led_slow_blink
+    mode: restart
+    then:
+      - while:
+          condition:
+            and:
+              - wifi.connected
+              - lambda: 'return !id(api_status).state;'
+          then:
+            - output.turn_on: green_led_out
+            - delay: 600ms
+            - output.turn_off: green_led_out
+            - delay: 600ms
 
 display:
   - platform: ssd1306_i2c
