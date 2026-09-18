@@ -94,7 +94,7 @@ sensor:
     chip_temperature:
       name: "Chip Temperature"
     line_frequency: 50Hz
-    current_phases: 2
+    current_phases: 3 # Important: 3 phases measured
     gain_pga: 2X
     update_interval: 5s
 
