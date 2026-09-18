@@ -53,6 +53,7 @@ sensor:
         id: ct1Amps
       power:
         name: "Active Power CT1"
+        id: p_ct1
       reactive_power:
         name: "Reactive Power CT1"
       power_factor:
@@ -68,6 +69,7 @@ sensor:
         id: ct2Amps
       power:
         name: "Active Power CT2"
+        id: p_ct2
       reactive_power:
         name: "Reactive Power CT2"
       power_factor:
@@ -83,6 +85,7 @@ sensor:
         id: ct3Amps
       power:
         name: "Active Power CT3"
+        id: p_ct3
       reactive_power:
         name: "Reactive Power CT3"
       power_factor:
@@ -148,6 +151,85 @@ sensor:
     filters:
       - multiply: 0.001
     unit_of_measurement: kWh
+
+  # ---------- CUMULATIVE ENERGY (kWh) - For HA energy dashboard ----------
+  # By phase ("lifetime" cumulative total)
+  - platform: integration
+    name: "kWh CT1"
+    sensor: p_ct1
+    time_unit: h
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001     # Wh -> kWh
+    restore: true
+
+  - platform: integration
+    name: "kWh CT2"
+    sensor: p_ct2
+    time_unit: h
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+    restore: true
+
+  - platform: integration
+    name: "kWh CT3"
+    sensor: p_ct3
+    time_unit: h
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+    restore: true
+
+  # ---------- DAILY ENERGY (kWh) - optional ----------
+  - platform: total_daily_energy
+    name: "CT1 kWh Day"
+    power_id: p_ct1
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    filters:
+      - multiply: 0.001
+    entity_category: diagnostic
+
+  - platform: total_daily_energy
+    name: "CT2 kWh Day"
+    power_id: p_ct2
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    filters:
+      - multiply: 0.001
+    entity_category: diagnostic
+
+  - platform: total_daily_energy
+    name: "CT3 kWh Day"
+    power_id: p_ct3
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    filters:
+      - multiply: 0.001
+    entity_category: diagnostic
+
+  - platform: total_daily_energy
+    name: "Total kWh Day"
+    power_id: totalWatts
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    filters:
+      - multiply: 0.001
+    entity_category: diagnostic
 
 time:
   - platform: sntp
