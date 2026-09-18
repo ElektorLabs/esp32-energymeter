@@ -17,7 +17,8 @@ api:
     key: "xxxx"
 
 ota:
-  password: "xxxx"
+  - platform: esphome
+    password: "xxxx"
 
 wifi:
   ssid: !secret wifi_ssid
