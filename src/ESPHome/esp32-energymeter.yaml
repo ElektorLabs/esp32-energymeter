@@ -53,6 +53,7 @@ sensor:
         id: ct1Amps
       power:
         name: "Active Power CT1"
+        id: p_ct1
       reactive_power:
         name: "Reactive Power CT1"
       power_factor:
@@ -68,6 +69,7 @@ sensor:
         id: ct2Amps
       power:
         name: "Active Power CT2"
+        id: p_ct2
       reactive_power:
         name: "Reactive Power CT2"
       power_factor:
@@ -83,6 +85,7 @@ sensor:
         id: ct3Amps
       power:
         name: "Active Power CT3"
+        id: p_ct3
       reactive_power:
         name: "Reactive Power CT3"
       power_factor:
@@ -98,31 +101,6 @@ sensor:
     gain_pga: 2X
     update_interval: 5s
 
-#Watts per channel
-  - platform: template
-    name: CT1 Watts
-    id: ct1Watts
-    lambda: return id(ct1Amps).state * id(VAC).state;
-    accuracy_decimals: 0
-    unit_of_measurement: W
-    icon: "mdi:flash-circle"
-    update_interval: 5s
-  - platform: template
-    name: CT2 Watts
-    id: ct2Watts
-    lambda: return id(ct2Amps).state * id(VCC).state;
-    accuracy_decimals: 0
-    unit_of_measurement: W
-    icon: "mdi:flash-circle"
-    update_interval: 5s
-  - platform: template
-    name: CT3 Watts
-    id: ct3Watts
-    lambda: return id(ct3Amps).state * id(VCC).state;
-    accuracy_decimals: 0
-    unit_of_measurement: W
-    icon: "mdi:flash-circle"
-    update_interval: 5s
 #Total Amps
   - platform: template
     name: Total Amps
@@ -136,7 +114,7 @@ sensor:
   - platform: template
     name: Total Watts
     id: totalWatts
-    lambda: return id(totalAmps).state * id(VAC).state;
+    lambda: return (id(p_ct1).state + id(p_ct2).state + id(p_ct3).state);
     accuracy_decimals: 1
     unit_of_measurement: W
     icon: "mdi:flash-circle"
