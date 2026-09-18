@@ -31,9 +31,9 @@ wifi:
 captive_portal:
 
 i2c:
-  sda: GPIO8 
-  scl: GPIO9 
-  scan: True
+  sda: GPIO8
+  scl: GPIO9
+  scan: true
 
 
 spi:
@@ -72,7 +72,7 @@ sensor:
         name: "Reactive Power CT2"
       power_factor:
         name: "Power Factor CT2"
-      gain_voltage: 59417 
+      gain_voltage: 59417
       gain_ct: 60366
     phase_c:
       voltage: 
