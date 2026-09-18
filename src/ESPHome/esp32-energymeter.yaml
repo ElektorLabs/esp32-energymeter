@@ -141,13 +141,18 @@ sensor:
     unit_of_measurement: W
     icon: "mdi:flash-circle"
     update_interval: 5s
-#kWh
-  - platform: total_daily_energy
-    name: Total kWh
-    power_id: totalWatts
+  # Total kWh (lifetime cumulative, not a daily reset)
+  - platform: integration
+    name: "Total kWh"
+    sensor: totalWatts
+    time_unit: h
+    unit_of_measurement: kWh
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 3
     filters:
       - multiply: 0.001
-    unit_of_measurement: kWh
+    restore: true
 
 time:
   - platform: sntp
