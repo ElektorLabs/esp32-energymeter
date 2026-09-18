@@ -81,6 +81,8 @@ sensor:
       current:
         name: " CT3 Current"
         id: ct3Amps
+        filters:
+          - lambda: return x * (1.0 + (150.0 / 65535.0));  # If a discrepancy needs to be corrected: compensates for the missing 150 mA
       power:
         name: "Active Power CT3"
       reactive_power:
