@@ -79,7 +79,7 @@ sensor:
         name: "Line Voltage C"
         id: VCC
       current:
-        name: " CT3 Current"
+        name: "CT3 Current"
         id: ct3Amps
       power:
         name: "Active Power CT3"
