@@ -7,13 +7,13 @@ void getEnergyData() {
   unsigned short en0 = energymeter.GetMeterStatus0();  //EMMIntState0
   unsigned short en1 = energymeter.GetMeterStatus1();  //EMMIntState1
 
-  // Print system and meter status for debugging
-  Serial.println("Sys Status: S0:0x" + String(sys0, HEX) + " S1:0x" + String(sys1, HEX));
-  Serial.println("Meter Status: E0:0x" + String(en0, HEX) + " E1:0x" + String(en1, HEX));
-  delay(10);
+//   // Print system and meter status for debugging
+//   Serial.println("Sys Status: S0:0x" + String(sys0, HEX) + " S1:0x" + String(sys1, HEX));
+//   Serial.println("Meter Status: E0:0x" + String(en0, HEX) + " E1:0x" + String(en1, HEX));
+//   delay(10);
 
-// Check if the MCU is not receiving data from the energy meter
-  if (sys0 == 65535 || sys0 == 0) Serial.println("Error: Not receiving data from energy meter - check your connections");
+// // Check if the MCU is not receiving data from the energy meter
+//   if (sys0 == 65535 || sys0 == 0) Serial.println("Error: Not receiving data from energy meter - check your connections");
 
 // Retrieve all parameters from the ATM90E32
 float lineVoltageA = energymeter.GetLineVoltageA();
@@ -64,50 +64,66 @@ float importApparentEnergy = energymeter.GetImportApparentEnergy();
 float exportEnergy = energymeter.GetExportEnergy();
 float exportReactiveEnergy = energymeter.GetExportReactiveEnergy();
   
-  // Send all the collected energy data via MQTT to Home Assistant
-  mqtt.publish("esp32energymeter/lineCurrentA", String(lineCurrentA).c_str());
-  mqtt.publish("esp32energymeter/lineCurrentB", String(lineCurrentB).c_str());
-  mqtt.publish("esp32energymeter/lineCurrentC", String(lineCurrentC).c_str());
-  mqtt.publish("esp32energymeter/totalCurrent", String(totalCurrent).c_str());
+  // // Send all the collected energy data via MQTT to Home Assistant
+  // mqtt.publish("esp32energymeter/lineCurrentA", String(lineCurrentA).c_str());
+  // mqtt.publish("esp32energymeter/lineCurrentB", String(lineCurrentB).c_str());
+  // mqtt.publish("esp32energymeter/lineCurrentC", String(lineCurrentC).c_str());
+  // mqtt.publish("esp32energymeter/totalCurrent", String(totalCurrent).c_str());
 
-  mqtt.publish("esp32energymeter/lineVoltageA", String(lineVoltageA).c_str());
-  mqtt.publish("esp32energymeter/lineVoltageB", String(lineVoltageB).c_str());
-  mqtt.publish("esp32energymeter/lineVoltageC", String(lineVoltageA).c_str());
+  // mqtt.publish("esp32energymeter/lineVoltageA", String(lineVoltageA).c_str());
+  // mqtt.publish("esp32energymeter/lineVoltageB", String(lineVoltageB).c_str());
+  // mqtt.publish("esp32energymeter/lineVoltageC", String(lineVoltageA).c_str());
   
-  mqtt.publish("esp32energymeter/totalActivePower", String(totalActivePower).c_str());
-  mqtt.publish("esp32energymeter/totalReactivePower", String(totalReactivePower).c_str());
-  mqtt.publish("esp32energymeter/totalPowerFactor", String(totalPowerFactor).c_str());
+  // mqtt.publish("esp32energymeter/totalActivePower", String(totalActivePower).c_str());
+  // mqtt.publish("esp32energymeter/totalReactivePower", String(totalReactivePower).c_str());
+  // mqtt.publish("esp32energymeter/totalPowerFactor", String(totalPowerFactor).c_str());
 
-  mqtt.publish("esp32energymeter/temperature", String(temperature).c_str());
+  // mqtt.publish("esp32energymeter/temperature", String(temperature).c_str());
 
-  mqtt.publish("esp32energymeter/frequency", String(frequency).c_str());
+  // mqtt.publish("esp32energymeter/frequency", String(frequency).c_str());
 
-  mqtt.publish("esp32energymeter/powerFactor", String(importEnergy).c_str());
+  // mqtt.publish("esp32energymeter/powerFactor", String(importEnergy).c_str());
 
-  mqtt.publish("esp32energymeter/importEnergy", String(importEnergy).c_str());
-  mqtt.publish("esp32energymeter/exportEnergy", String(exportEnergy).c_str());
+  // mqtt.publish("esp32energymeter/importEnergy", String(importEnergy).c_str());
+  // mqtt.publish("esp32energymeter/exportEnergy", String(exportEnergy).c_str());
+
+   // Output formatted for Edge Impulse data forwarder (comma-separated)
+    Serial.print(lineVoltageA); Serial.print(',');
+    Serial.print(lineVoltageB); Serial.print(',');
+    Serial.print(lineVoltageC); Serial.print(',');
+    
+    Serial.print(lineCurrentA); Serial.print(',');
+    Serial.print(lineCurrentB); Serial.print(',');
+    Serial.print(lineCurrentC); Serial.print(',');
+
+    Serial.print(activePowerA); Serial.print(',');
+    Serial.print(activePowerB); Serial.print(',');
+    Serial.print(activePowerC); Serial.print(',');
+
+    Serial.print(frequency); Serial.print(',');
+    Serial.println(totalPowerFactor);
 
  // Debugging: Print all energy data to the Serial Monitor if DEBUG is enabled
 #if DEBUG == true
-  Serial.println("Voltage A: " + String(lineVoltageA) + "V");
-  Serial.println("Voltage B: " + String(lineVoltageB) + "V");
-  Serial.println("Voltage C: " + String(lineVoltageC) + "V");
+  // Serial.println("Voltage A: " + String(lineVoltageA) + "V");
+  // Serial.println("Voltage B: " + String(lineVoltageB) + "V");
+  // Serial.println("Voltage C: " + String(lineVoltageC) + "V");
 
-  Serial.println("Current A: " + String(lineCurrentA) + "A");
-  Serial.println("Current B: " + String(lineCurrentB) + "A");
-  Serial.println("Current C: " + String(lineCurrentC) + "A");
+  // Serial.println("Current A: " + String(lineCurrentA) + "A");
+  // Serial.println("Current B: " + String(lineCurrentB) + "A");
+  // Serial.println("Current C: " + String(lineCurrentC) + "A");
 
-  Serial.println("Active Power: " + String(totalActivePower) + "W");
-  Serial.println("Total Power Factor: " + String(totalPowerFactor));
+  // Serial.println("Active Power: " + String(totalActivePower) + "W");
+  // Serial.println("Total Power Factor: " + String(totalPowerFactor));
 
-  Serial.println("Fundimental Power: " + String(energymeter.GetTotalActiveFundPower()) + "W");
-  Serial.println("Harmonic Power: " + String(energymeter.GetTotalActiveHarPower()) + "W");
-  Serial.println("Reactive Power: " + String(energymeter.GetTotalReactivePower()) + "var");
-  Serial.println("Apparent Power: " + String(energymeter.GetTotalApparentPower()) + "VA");
-  Serial.println("Phase Angle A: " + String(energymeter.GetPhaseA()));
+  // Serial.println("Fundimental Power: " + String(energymeter.GetTotalActiveFundPower()) + "W");
+  // Serial.println("Harmonic Power: " + String(energymeter.GetTotalActiveHarPower()) + "W");
+  // Serial.println("Reactive Power: " + String(energymeter.GetTotalReactivePower()) + "var");
+  // Serial.println("Apparent Power: " + String(energymeter.GetTotalApparentPower()) + "VA");
+  // Serial.println("Phase Angle A: " + String(energymeter.GetPhaseA()));
 
-  Serial.println("Chip Temp: " + String(temperature) + "C");
-  Serial.println("Frequency: " + String(frequency) + "Hz");
+  // Serial.println("Chip Temp: " + String(temperature) + "C");
+  // Serial.println("Frequency: " + String(frequency) + "Hz");
 #endif
 
 

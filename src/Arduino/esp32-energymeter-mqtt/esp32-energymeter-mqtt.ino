@@ -50,10 +50,10 @@ ATM90E32 energymeter{};
 
 void setup() {
   /* Initialize the serial port for debugging if DEBUG is set to true */
-  #if DEBUG == true
+
   Serial.begin(115200);
-  Serial.println("Start ATM90E32"); // Debugging message to indicate the start of ATM90E32 initialization
-  #endif
+  //Serial.println("Start ATM90E32"); // Debugging message to indicate the start of ATM90E32 initialization
+ // #endif
 
   /* Initialize the ATM90E32 energy meter with the specified parameters */
   energymeter.begin(CS_PIN, LINEFREQ, PGA_GAIN, VOLTAGE_GAIN, GAIN_CT_A, GAIN_CT_B, GAIN_CT_C);
@@ -63,38 +63,38 @@ void setup() {
   digitalWrite(GREEN_LED, LOW);
 
   /* Begin the WiFi connection using the provided SSID and password */
-  WiFi.begin(ssid, pass);
+ // WiFi.begin(ssid, pass);
   
   /* Initialize the MQTT client */
-  mqtt.begin(client);
+// mqtt.begin(client);
 
   /* Connect to WiFi, MQTT broker, and Home Assistant */
-  connect();
+  //connect();
 
   /* Set up a subscription to handle incoming MQTT messages */
-  mqtt.subscribe([](const String& topic, const String& payload, const size_t size) {
-    #if DEBUG == true
-    Serial.println("mqtt received: " + topic + " - " + payload); // Debugging message to show received MQTT messages
-    #endif
-  });
+  // mqtt.subscribe([](const String& topic, const String& payload, const size_t size) {
+  //   #if DEBUG == true
+  //   Serial.println("mqtt received: " + topic + " - " + payload); // Debugging message to show received MQTT messages
+  //   #endif
+  // });
 
   /* Subscribe to the /hello topic and set up a callback for incoming messages */
-  mqtt.subscribe("/hello", [](const String& payload, const size_t size) {
-    #if DEBUG == true
-    Serial.print("/hello ");
-    Serial.println(payload); // Debugging message to show the payload of the /hello topic
-    #endif
-  });
+  // mqtt.subscribe("/hello", [](const String& payload, const size_t size) {
+  //   #if DEBUG == true
+  //   Serial.print("/hello ");
+  //   Serial.println(payload); // Debugging message to show the payload of the /hello topic
+  //   #endif
+  // });
 }
 
 void loop() {
   /* Keep the MQTT client updated */
-  mqtt.update();
+  //mqtt.update();
 
   /* Reconnect to the MQTT broker if the connection is lost */
-  if (!mqtt.isConnected()) {
-    connect();
-  }
+  // if (!mqtt.isConnected()) {
+  //   connect();
+  // }
 
   /* Check and send energy data to Home Assistant every 3 seconds */
   static uint32_t prev_ms = millis();

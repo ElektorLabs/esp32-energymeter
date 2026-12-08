@@ -1,8 +1,8 @@
 
 #define DEBUG true  // Make this false if Serial Monitor is not required.
 
-#define WIFISSID "xxx"
-#define WIFIPASSWORD "xxxx"
+#define WIFISSID "IMTIAZ"
+#define WIFIPASSWORD "Imtiaz832921az"
 
 #define HOMEASSISTANT_IP "xxxx"
 #define DEVICE_NAME "esp32-energymeter"
